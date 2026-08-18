@@ -406,8 +406,6 @@ static int fthd_pci_init(struct fthd_private *dev_priv)
 		goto fail_irq;
 
 	dev_info(&pdev->dev, "Setting %ubit DMA mask\n", dev_priv->dma_mask);
-	pci_set_consistent_dma_mask(pdev, DMA_BIT_MASK(dev_priv->dma_mask));
-
 	pci_set_master(pdev);
 	pci_set_drvdata(pdev, dev_priv);
 	return 0;
